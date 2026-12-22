@@ -1,0 +1,24 @@
+start: (definition | value)+
+definition: "(" _DEF NAME value ")" ";"
+?value: OCTAL -> octal
+      | STRING -> string
+      | NAME -> reference
+      | array
+      | expression
+array: "{" (value ".")* "}"
+?expression: "$" OP operand operand "$" -> binary
+           | "$" _SQRT operand "$" -> square_root
+           | "$" _SQRT "(" operand ")" "$" -> square_root
+?operand: value | DECIMAL -> decimal
+
+_DEF: /def(?![a-z0-9_])/
+_SQRT: /sqrt(?![a-z0-9_])/
+OP: "+" | "-" | "*"
+OCTAL.2: /0[oO][0-7]+(?![a-zA-Z0-9_])/
+DECIMAL: /[0-9]+(?![a-zA-Z0-9_])/
+STRING.2: /q\([^)]*\)/
+NAME: /[a-z][a-z0-9_]*/
+COMMENT: /%[^\r\n]*/
+%import common.WS
+%ignore WS
+%ignore COMMENT
