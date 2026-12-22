@@ -13,7 +13,7 @@
 Запускайте команды в корне проекта. Нужен Python 3.10 или новее.
 В PowerShell выполните `py -3 -m pip install -r requirements.txt`,
 затем `py -3 -m unittest discover -s tests -v`.
-В Git Bash или Linux используйте `python3 -m pip install -r requirements.txt` и `bash run.sh`.
+В Git Bash или Linux используйте `python3 -m pip install -r requirements.txt` и `bash run.sh test`.
 Отдельная компиляция не требуется.
 
 ## Пример входного текста
@@ -31,3 +31,10 @@
 Восьмеричное число `0o120` равно 80. Конструкция `$+ port 1$` вычисляет 81.
 Внутри выражений разрешена и десятичная запись из примера задания.
 Доступны сложение, вычитание, умножение и квадратный корень.
+
+## Преобразование в XML
+
+Сохраните пример в `input.conf` и запустите `py -3 main.py -i input.conf -o output.xml`.
+Ключи `--input` и `--output` задают входной и выходной файлы.
+Корень XML — `config`. Объявления представлены элементами `constant` с атрибутом `name`.
+Вложенные элементы `array`, `string` и `number` передают типы значений.
