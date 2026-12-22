@@ -3,7 +3,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from xml.etree import ElementTree as ET
+from xml.etree import ElementTree as element_tree
 
 from src.__main__ import convert
 
@@ -18,7 +18,7 @@ class ExampleTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             output = Path(folder) / "config.xml"
             convert(EXAMPLES / name, output)
-            return ET.parse(output).getroot()
+            return element_tree.parse(output).getroot()
 
     def test_server(self):
         """Сервер использует порты 80 и 81."""

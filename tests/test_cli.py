@@ -5,7 +5,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from xml.etree import ElementTree as ET
+from xml.etree import ElementTree as element_tree
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -34,7 +34,7 @@ class CliTests(unittest.TestCase):
         self.source.write_text(text, encoding="utf-8-sig")
         proc = run_cli("--input", self.source, "--output", self.output)
         self.assertEqual(proc.returncode, 0, proc.stderr)
-        root = ET.parse(self.output).getroot()
+        root = element_tree.parse(self.output).getroot()
         self.assertEqual(root.tag, "config")
         self.assertEqual(root[0].get("name"), "a")
         self.assertEqual(root[1][0].text, "15")
